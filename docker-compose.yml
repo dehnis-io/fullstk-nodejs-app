@@ -1,0 +1,29 @@
+# version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    # image: custom-image-name:tag
+    image: nodejs-app-backend:0.0.1
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongo
+    environment:
+      - MONGO_URL=mongodb://mongo:27017/mydb
+
+  mongo:
+    image: mongo:6
+    container_name: mongo-db
+    volumes:
+      - mongo-data:/data/db
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    # image: custom-image-name:
+    image: nodejs-app-frontend:0.0.1
+
+volumes:
+  mongo-data:
